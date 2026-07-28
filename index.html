@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BuildControl — Professional Construction Planning & Project Controls Consultancy</title>
+<meta name="description" content="International construction planning, scheduling, monitoring & project controls consultancy. Primavera P6, Power BI, Delay Analysis & EOT for EPC, FIDIC, Infrastructure & Buildings."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fragment+Mono&family=Newsreader:opsz,ital,wght@6..72,0,400;6..72,1,400;6..72,0,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config={
+  darkMode:'class',
+  theme:{
+    extend:{
+      fontFamily:{
+        sans:['DM Sans','Inter','system-ui','sans-serif'],
+        serif:['Newsreader','serif'],
+        mono:['Fragment Mono','monospace']
+      },
+      colors:{
+        ink:'#0B1220',
+        paper:'#F8F9F6',
+        brand:{50:'#EFF4FF',100:'#DBE7FE',500:'#1A53E6',600:'#1543C0',900:'#0A1931'},
+        line:'#E6E8E0',
+      },
+      boxShadow:{
+        soft:'0 8px 30px rgba(11,18,32,0.06)',
+        lift:'0 20px 50px rgba(11,18,32,0.12)'
+      },
+      borderRadius:{'4xl':'2.2rem'}
+    }
+  }
+}
+</script>
+<style>
+:root{--bg:#F8F9F6;--line:#E6E8E0}
+*{font-variant-ligatures:common-ligatures}
+html{scrollbar-gutter:stable}
+body{background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.serif-italic{font-family:'Newsreader',serif;font-style:italic;font-weight:400}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.shimmer{position:relative;overflow:hidden}
+.shimmer:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%);transform:translateX(-100%);animation:shim 2.8s infinite}
+@keyframes shim{100%{transform:translateX(100%)}}
+.marquee-track{animation:marq 38s linear infinite}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.gantt-bar{height:8px;border-radius:999px}
+.grid-paper{background-image:linear-gradient(to right,rgba(11,18,32,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,18,32,.06) 1px,transparent 1px);background-size:32px 32px}
+</style>
+</head>
+<body class="bg-paper text-ink dark:bg-[#070D1E] dark:text-[#EDEEF0] selection:bg-brand-500 selection:text-white">
+
+<div id="progress" class="fixed top-0 left-0 h-[2px] bg-brand-500 z-[100] w-0 transition-[width] duration-150"></div>
+
+<header class="sticky top-0 z-50 border-b border-line dark:border-white/10 bg-paper/80 dark:bg-[#070D1E]/80 backdrop-blur-xl">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10 h-[72px] flex items-center justify-between">
+<div class="flex items-center gap-10">
+<a href="#" class="flex items-center gap-3">
+<span class="w-9 h-9 rounded-[10px] bg-ink dark:bg-white text-paper dark:text-ink grid place-items-center font-bold tracking-tight">B</span>
+<span class="leading-[0.9]">
+<span class="block font-bold text-[15px] tracking-[-0.02em]">BUILDCONTROL</span>
+<span class="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-60">Planning & Controls</span>
+</span>
+</a>
+<nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.14em]">
+<a href="#about" class="opacity-70 hover:opacity-100">About</a>
+<a href="#services" class="opacity-70 hover:opacity-100">Services</a>
+<a href="#industries" class="opacity-70 hover:opacity-100">Industries</a>
+<a href="#software" class="opacity-70 hover:opacity-100">Software</a>
+<a href="#gallery" class="opacity-70 hover:opacity-100">Reports</a>
+<a href="#workflow" class="opacity-70 hover:opacity-100">Workflow</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button id="themeToggle" aria-label="Toggle theme" class="w-9 h-9 rounded-full border border-line dark:border-white/10 grid place-items-center hover:bg-white dark:hover:bg-white/10 transition">
+<i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+<i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+</button>
+<a href="#contact" class="hidden md:inline-flex h-9 px-5 rounded-full bg-ink dark:bg-white text-paper dark:text-ink font-mono text-[11px] uppercase tracking-[0.12em] items-center gap-2 hover:translate-y-[-1px] transition">Request Consultation <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+<button id="menuBtn" class="lg:hidden w-9 h-9 rounded-full border border-line dark:border-white/10 grid place-items-center"><i data-lucide="menu" class="w-4 h-4"></i></button>
+</div>
+</div>
+<div id="mobileNav" class="lg:hidden hidden border-t border-line dark:border-white/10 bg-paper dark:bg-[#070D1E]">
+<div class="px-6 py-6 grid gap-4 font-mono text-[12px] uppercase tracking-[0.12em]">
+<a href="#about">About</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#software">Software</a><a href="#gallery">Gallery</a><a href="#workflow">Workflow</a><a href="#contact" class="mt-2 h-11 rounded-full bg-ink text-paper grid place-items-center dark:bg-white dark:text-ink">Request Consultation</a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="relative">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10 pt-10 md:pt-16 pb-10">
+<div class="grid grid-cols-12 gap-8 items-start">
+<div class="col-span-12 lg:col-span-7">
+<div class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/[0.06] font-mono text-[10px] uppercase tracking-[0.14em]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Available for EPC, FIDIC & Govt. Projects — Global Remote Support
+</div>
+<h1 class="reveal mt-6 font-serif text-[46px] md:text-[72px] lg:text-[84px] leading-[0.9] tracking-[-0.04em]">
+Professional Construction<br/>
+<span class="serif-italic">Planning &</span><br/>
+Project Control Services
+</h1>
+<p class="reveal mt-6 max-w-[52ch] text-[17px] md:text-[19px] leading-[1.5] opacity-70">
+Helping construction projects finish on time through expert planning, scheduling, monitoring, reporting, and project controls. Trusted by contractors, consultants, owners & government agencies.
+</p>
+<div class="reveal mt-8 flex flex-wrap items-center gap-3">
+<a href="#contact" class="h-[48px] px-7 rounded-full bg-brand-500 text-white font-medium text-[14px] inline-flex items-center gap-2 shadow-soft hover:translate-y-[-1px] hover:shadow-lift transition">Request a Consultation <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+<a href="#services" class="h-[48px] px-7 rounded-full border border-line dark:border-white/15 bg-white dark:bg-transparent font-medium text-[14px] inline-flex items-center gap-2 hover:bg-ink hover:text-paper dark:hover:bg-white dark:hover:text-ink transition">View Services <span class="font-mono text-[11px] opacity-60">— 29 Deliverables</span></a>
+</div>
+<div class="reveal mt-10 flex flex-wrap gap-6 border-t border-line dark:border-white/10 pt-6 font-mono">
+<div><div class="text-[22px] font-bold tracking-[-0.02em]">500+</div><div class="text-[10px] uppercase tracking-[0.14em] opacity-60">Projects Delivered</div></div>
+<div class="w-px bg-line dark:bg-white/10 hidden md:block"></div>
+<div><div class="text-[22px] font-bold tracking-[-0.02em]">98.6%</div><div class="text-[10px] uppercase tracking-[0.14em] opacity-60">On-Time Reporting</div></div>
+<div class="w-px bg-line dark:bg-white/10 hidden md:block"></div>
+<div><div class="text-[22px] font-bold tracking-[-0.02em]">35+</div><div class="text-[10px] uppercase tracking-[0.14em] opacity-60">Countries Served</div></div>
+</div>
+<div class="reveal mt-8 flex flex-wrap gap-2">
+<span class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-50 mr-2">Contracts:</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">EPC</span>
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">FIDIC</span>
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">Design & Build</span>
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">Turnkey</span>
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">Lump Sum</span>
+<span class="px-3 py-1 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 text-[11px]">PPP</span>
+</div>
+</div>
+</div>
+
+<div class="col-span-12 lg:col-span-5 relative reveal">
+<div class="relative rounded-[28px] overflow-hidden bg-[#DDE3F0] dark:bg-[#101B33] border border-line dark:border-white/10 shadow-soft">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1470&auto=format&fit=crop" alt="Construction planning site" class="w-full h-[560px] md:h-[680px] object-cover"/>
+<div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"></div>
+
+<div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+<div class="px-3 py-1.5 rounded-full bg-white/90 dark:bg-ink/80 backdrop-blur text-[11px] font-mono flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Project — Al Maktoum Airport</div>
+<div class="w-8 h-8 rounded-full bg-white/90 dark:bg-ink/80 backdrop-blur grid place-items-center"><i data-lucide="maximize-2" class="w-4 h-4"></i></div>
+</div>
+
+<div class="absolute bottom-4 left-4 right-4 grid gap-3">
+<div class="rounded-[18px] bg-white dark:bg-[#0E1A33] p-4 border border-line dark:border-white/10 shadow-soft">
+<div class="flex justify-between items-center">
+<span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">S-Curve — Plan vs Actual</span>
+<span class="font-mono text-[10px] px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">+2.4% Ahead</span>
+</div>
+<svg viewBox="0 0 300 80" class="w-full h-[84px] mt-3">
+<path d="M0 60 C 40 60, 60 20, 120 24 S 200 70, 300 12" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M0 62 C 50 58, 70 18, 130 22 S 210 65, 300 18" fill="none" stroke="#1A53E6" stroke-width="2.5"/>
+<circle cx="232" cy="44" r="5" fill="#1A53E6" stroke="white" stroke-width="2"/>
+</svg>
+<div class="mt-2 grid grid-cols-3 font-mono text-[10px]">
+<span class="opacity-60">Planned 62.4%</span><span class="text-center opacity-60">Actual 64.8%</span><span class="text-right font-bold">Variance +2.4%</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="rounded-[16px] bg-white dark:bg-[#0E1A33] p-4 border border-line dark:border-white/10">
+<div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">Critical Path</div>
+<div class="mt-2 flex items-baseline gap-2"><span class="text-[28px] font-bold tracking-[-0.03em]">12</span><span class="text-[12px] opacity-60">activities • 0 float</span></div>
+<div class="mt-3 flex gap-1.5"><div class="gantt-bar w-[36%] bg-ink dark:bg-white"></div><div class="gantt-bar w-[22%] bg-brand-500"></div><div class="gantt-bar w-[18%] bg-zinc-300 dark:bg-white/20"></div></div>
+</div>
+<div class="rounded-[16px] bg-ink dark:bg-white text-paper dark:text-ink p-4">
+<div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">EOT Claim — Status</div>
+<div class="mt-2 text-[15px] leading-[1.2] font-medium">Window Analysis approved for 23 days. Documentation ready.</div>
+<div class="mt-3 h-1.5 w-full bg-white/10 rounded-full overflow-hidden"><div class="h-full w-[86%] bg-white dark:bg-ink"></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="pointer-events-none absolute -right-6 -top-6 hidden md:block">
+<div class="w-[92px] h-[92px] rounded-full border border-dashed border-ink/15 dark:border-white/15 grid place-items-center">
+<span class="w-[58px] h-[58px] rounded-full bg-brand-500/10 grid place-items-center text-[10px] font-mono">P6 • BI</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="border-y border-line dark:border-white/10 bg-white/60 dark:bg-white/[0.03] backdrop-blur">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10 h-[52px] flex items-center gap-6 overflow-hidden">
+<span class="font-mono text-[10px] uppercase tracking-[0.18em] opacity-50 shrink-0">Trusted by target audience:</span>
+<div class="relative flex-1 overflow-hidden">
+<div class="flex marquee-track whitespace-nowrap gap-10">
+<div class="flex gap-10 items-center font-mono text-[11px] uppercase tracking-[0.12em] opacity-70">
+<span>Contractors</span><span class="opacity-20">•</span><span>Consultants</span><span class="opacity-20">•</span><span>Project Owners</span><span class="opacity-20">•</span><span>EPC Contractors</span><span class="opacity-20">•</span><span>Design & Build Firms</span><span class="opacity-20">•</span><span>Government Organizations</span><span class="opacity-20">•</span><span>Infrastructure Developers</span><span class="opacity-20">•</span><span>Oil & Gas EPC</span><span class="opacity-20">•</span><span>Industrial Plants</span>
+</div>
+<div class="flex gap-10 items-center font-mono text-[11px] uppercase tracking-[0.12em] opacity-70" aria-hidden="true">
+<span>Contractors</span><span class="opacity-20">•</span><span>Consultants</span><span class="opacity-20">•</span><span>Project Owners</span><span class="opacity-20">•</span><span>EPC Contractors</span><span class="opacity-20">•</span><span>Design & Build Firms</span><span class="opacity-20">•</span><span>Government Organizations</span><span class="opacity-20">•</span><span>Infrastructure Developers</span><span class="opacity-20">•</span><span>Oil & Gas EPC</span><span class="opacity-20">•</span><span>Industrial Plants</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="py-16 md:py-28 border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-5">
+<div class="sticky top-[88px]">
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 01 ) — About Us</div>
+<h2 class="mt-4 font-serif text-[36px] md:text-[52px] leading-[0.95] tracking-[-0.03em]">A specialist partner for <span class="serif-italic">delivery certainty</span></h2>
+<div class="mt-6 grid grid-cols-2 gap-3">
+<div class="rounded-2xl bg-white dark:bg-white/[0.06] border border-line dark:border-white/10 p-4">
+<div class="text-[30px] font-bold tracking-[-0.03em] leading-none">12+</div><div class="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">Years Average Experience</div>
+</div>
+<div class="rounded-2xl bg-ink dark:bg-white text-paper dark:text-ink p-4">
+<div class="text-[30px] font-bold tracking-[-0.03em] leading-none">$4.2B</div><div class="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">Project Value Monitored</div>
+</div>
+</div>
+<div class="mt-6 rounded-[20px] overflow-hidden border border-line dark:border-white/10">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop" class="w-full h-[260px] object-cover" alt=""/>
+<div class="bg-white dark:bg-[#0E1A33] p-4 flex justify-between items-center font-mono text-[11px]">
+<span class="opacity-60">Primavera P6 • Power BI • MSP • Excel • AutoCAD</span><span class="px-2 py-1 rounded-full bg-brand-50 dark:bg-white/10 text-brand-600 dark:text-white">ISO Best Practice</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7">
+<div class="lg:pl-12">
+<p class="reveal text-[22px] leading-[1.35] tracking-[-0.02em]">
+BuildControl is a specialist consultancy in <span class="font-semibold">Construction Planning, Project Scheduling, Progress Monitoring, Delay Analysis, Performance Reporting, Project Controls and Construction Analytics.</span> We integrate Primavera P6, Microsoft Project, Power BI, Excel and field best-practices to create schedules that actually build.
+</p>
+<div class="reveal mt-10 grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="font-mono text-[11px] uppercase tracking-[0.16em]">What we do daily</h3>
+<ul class="mt-4 space-y-3 text-[15px] leading-[1.5] opacity-80">
+<li class="flex gap-3"><span class="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Develop defensible baseline schedules with full WBS, resource & cost loading, contractual milestones and phasing logic.</li>
+<li class="flex gap-3"><span class="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Monitor progress, update schedules, identify critical path drifts, and produce executive-ready recovery plans.</li>
+<li class="flex gap-3"><span class="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>Quantify delays using Time Impact, Window & As-Planned vs As-Built — ready for EOT submissions.</li>
+</ul>
+</div>
+<div>
+<h3 class="font-mono text-[11px] uppercase tracking-[0.16em]">Delivery model</h3>
+<div class="mt-4 rounded-2xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5">
+<div class="flex items-center gap-2 font-mono text-[11px]"><i data-lucide="globe-2" class="w-4 h-4"></i> Remote • On-site • Hybrid</div>
+<p class="mt-3 text-[14px] leading-[1.5] opacity-70">Daily, Weekly, Fortnightly, Monthly, Quarterly or as-required reporting. Fast 24–48h turnaround, custom templates matching your client format.</p>
+<div class="mt-4 grid grid-cols-3 gap-2">
+<div class="rounded-xl bg-paper dark:bg-white/5 border border-line dark:border-white/10 p-3 text-center"><div class="font-bold text-[16px]">24h</div><div class="font-mono text-[9px] uppercase opacity-60">Avg. First Draft</div></div>
+<div class="rounded-xl bg-paper dark:bg-white/5 border border-line dark:border-white/10 p-3 text-center"><div class="font-bold text-[16px]">100%</div><div class="font-mono text-[9px] uppercase opacity-60">P6 Native</div></div>
+<div class="rounded-xl bg-paper dark:bg-white/5 border border-line dark:border-white/10 p-3 text-center"><div class="font-bold text-[16px]">0</div><div class="font-mono text-[9px] uppercase opacity-60">Rework with QC</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reveal mt-12 rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6">
+<div class="font-mono text-[11px] uppercase tracking-[0.16em]">Toolchain & QA</div>
+<div class="mt-4 grid sm:grid-cols-3 gap-4 text-[13px]">
+<div class="flex gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 mt-0.5"></i><span><b>Primavera P6 / MSP</b> — CPM, calendars, constraints audit, DCMA 14-point.</span></div>
+<div class="flex gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 mt-0.5"></i><span><b>Power BI</b> — Interactive S-curves, KPI dashboards, procurement heatmaps.</span></div>
+<div class="flex gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 mt-0.5"></i><span><b>Excel & AutoCAD</b> — Cash flow models, quantity-takeoff linking, drawing schedule integration.</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" class="py-16 md:py-24 bg-white dark:bg-[#0A1228] border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap items-end justify-between gap-6">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 02 ) — Services</div>
+<h2 class="mt-3 font-serif text-[38px] md:text-[56px] leading-[0.9] tracking-[-0.04em]">From baseline to <span class="serif-italic">claim-ready</span> controls</h2>
+</div>
+<div class="font-mono text-[11px] max-w-[36ch] opacity-60 leading-[1.5]">Four service pillars covering the full project lifecycle. Pick a pillar, see detailed deliverables. All reports available daily to quarterly.</div>
+</div>
+
+<div class="mt-10 flex flex-wrap gap-2 p-1 rounded-full bg-paper dark:bg-white/5 border border-line dark:border-white/10 w-fit">
+<button data-tab="planning" class="tab-btn active h-9 px-5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] bg-ink text-paper dark:bg-white dark:text-ink">Project Planning</button>
+<button data-tab="monitoring" class="tab-btn h-9 px-5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] hover:bg-white dark:hover:bg-white/10">Monitoring & Control</button>
+<button data-tab="controls" class="tab-btn h-9 px-5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] hover:bg-white dark:hover:bg-white/10">Project Controls</button>
+<button data-tab="delay" class="tab-btn h-9 px-5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] hover:bg-white dark:hover:bg-white/10">Delay Analysis & EOT</button>
+</div>
+
+<div id="pane-planning" class="tab-pane mt-8">
+<div class="grid grid-cols-12 gap-4">
+<div class="col-span-12 lg:col-span-4 rounded-[22px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-6 flex flex-col">
+<div class="w-10 h-10 rounded-full bg-brand-500 text-white grid place-items-center"><i data-lucide="layout-panel-top" class="w-5 h-5"></i></div>
+<h3 class="mt-4 font-semibold text-[20px] tracking-[-0.02em]">Project Planning</h3>
+<p class="mt-2 text-[14px] leading-[1.5] opacity-70">Establish a contract-compliant, buildable schedule that survives audit and guides procurement.</p>
+<div class="mt-6 grid gap-2 font-mono text-[11px]"><span class="opacity-60">Ideal for:</span><span>EPC • FIDIC • Design & Build • Turnkey</span></div>
+</div>
+<div class="col-span-12 lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="group rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5 hover:shadow-lift hover:-translate-y-0.5 transition"><div class="flex justify-between"><i data-lucide="calendar-range" class="w-5 h-5"></i><span class="font-mono text-[10px]">001</span></div><h4 class="mt-4 font-semibold">Baseline Schedule</h4><p class="mt-1 text-[13px] opacity-60 leading-[1.4]">P6 native CPM with calendars, phasing, milestones per contract.</p></div>
+<div class="group rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5 hover:shadow-lift hover:-translate-y-0.5 transition"><div class="flex justify-between"><i data-lucide="git-fork" class="w-5 h-5"></i><span class="font-mono text-[10px]">002</span></div><h4 class="mt-4 font-semibold">WBS Development</h4><p class="mt-1 text-[13px] opacity-60 leading-[1.4]">BoQ / design package aligned WBS, cost centers & OBS.</p></div>
+<div class="group rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5 hover:shadow-lift hover:-translate-y-0.5 transition"><div class="flex justify-between"><i data-lucide="users" class="w-5 h-5"></i><span class="font-mono text-[10px]">003</span></div><h4 class="mt-4 font-semibold">Resource Loading</h4><p class="mt-1 text-[13px] opacity-60 leading-[1.4]">Manpower, machinery histograms & leveling to site limits.</p></div>
+<div class="group rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5 hover:shadow-lift hover:-translate-y-0.5 transition"><div class="flex justify-between"><i data-lucide="banknote" class="w-5 h-5"></i><span class="font-mono text-[10px]">004</span></div><h4 class="mt-4 font-semibold">Cost Loading</h4><p class="mt-1 text-[13px] opacity-60 leading-[1.4]">Budget distribution, earned value baseline & cash flow.</p></div>
+<div class="group rounded-[20px] border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink p-5 hover:shadow-lift hover:-translate-y-0.5 transition"><div class="flex justify-between"><i data-lucide="zap" class="w-5 h-5"></i><span class="font-mono text-[10px] opacity-70">005</span></div><h4 class="mt-4 font-semibold">Schedule Optimization</h4><p class="mt-1 text-[13px] opacity-70 leading-[1.4]">What-if compression, fast-track, float analysis.</p></div>
+</div>
+</div>
+</div>
+
+<div id="pane-monitoring" class="tab-pane mt-8 hidden">
+<div class="grid grid-cols-12 gap-4">
+<div class="col-span-12 lg:col-span-3 rounded-[22px] border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink p-6">
+<div class="font-mono text-[10px] uppercase tracking-[0.16em] opacity-70">Largest Scope</div><h3 class="mt-3 text-[22px] font-semibold leading-[1.1]">Planning, Monitoring & Control Reports</h3><p class="mt-3 text-[13px] opacity-70 leading-[1.5]">13 standard reports, fully branded to client format. Daily to Quarterly.</p><div class="mt-6 inline-flex h-8 px-4 rounded-full bg-white/10 dark:bg-ink/10 font-mono text-[11px] items-center gap-2"><i data-lucide="clock-3" class="w-4 h-4"></i> 24-48h Turnaround</div>
+</div>
+<div class="col-span-12 lg:col-span-9 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="layout-dashboard" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Progress Dashboards</div><div class="text-[12px] opacity-60">Power BI live summary</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="trending-up" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Progress S-Curves</div><div class="text-[12px] opacity-60">Plan vs Actual / Earned Value</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="git-compare" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Schedule Update</div><div class="text-[12px] opacity-60">Plan vs Actual with narrative</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="route" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Critical Path Analysis</div><div class="text-[12px] opacity-60">Drift, near-critical, float</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="calendar-days" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Two-Week Look Ahead</div><div class="text-[12px] opacity-60">Actionable short-term plan</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="package-search" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Procurement Tracker</div><div class="text-[12px] opacity-60">LPO / delivery / approval</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="gauge" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">KPI Dashboard</div><div class="text-[12px] opacity-60">SPI, CPI, Productivity</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="hard-hat" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Manpower Report</div><div class="text-[12px] opacity-60">Histogram vs plan</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="cog" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Machinery Report</div><div class="text-[12px] opacity-60">Utilization & idle log</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="list-tree" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Schedule Change Log</div><div class="text-[12px] opacity-60">Baseline mods audit</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="flag" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Milestone Tracking</div><div class="text-[12px] opacity-60">Contractual & L1 milestones</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4 flex gap-3"><i data-lucide="wallet" class="w-5 h-5 mt-0.5 text-brand-500"></i><div><div class="font-medium text-[14px]">Cash Flow Analysis</div><div class="text-[12px] opacity-60">Invoicing forecast</div></div></div>
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-brand-50 dark:bg-brand-500/10 p-4 sm:col-span-2 lg:col-span-3 flex gap-3"><i data-lucide="file-bar-chart" class="w-5 h-5 mt-0.5 text-brand-600"></i><div><div class="font-medium text-[14px]">Executive Project Summary — Daily, Weekly, Fortnightly, Monthly, Quarterly</div><div class="text-[12px] opacity-70">One-page CEO view with RAG, risk & recovery call-outs.</div></div></div>
+</div>
+</div>
+</div>
+
+<div id="pane-controls" class="tab-pane mt-8 hidden">
+<div class="grid grid-cols-12 gap-4">
+<div class="col-span-12 lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="activity" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Progress Monitoring</h4><p class="mt-1 text-[13px] opacity-60">% complete validation, earned value, site verification.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="coins" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Cost Monitoring</h4><p class="mt-1 text-[13px] opacity-60">Budget vs actual, cost to complete, variance root cause.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="timer" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Schedule Monitoring</h4><p class="mt-1 text-[13px] opacity-60">SPI, float burn rate, critical path health checks.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="shield-alert" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Risk Monitoring</h4><p class="mt-1 text-[13px] opacity-60">Risk register, exposure curves, mitigation owners.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="refresh-cw" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Recovery Planning</h4><p class="mt-1 text-[13px] opacity-60">Recovery & acceleration scenarios with manpower ramp-up.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-500"></i><h4 class="mt-3 font-semibold">Performance Analysis</h4><p class="mt-1 text-[13px] opacity-60">Productivity trends & benchmark across phases.</p></div>
+</div>
+<div class="col-span-12 lg:col-span-4 rounded-[22px] bg-paper dark:bg-white/[0.04] border border-line dark:border-white/10 p-6">
+<div class="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">Outcome</div>
+<p class="mt-3 text-[18px] leading-[1.3] tracking-[-0.01em]">Single source of truth for time, cost and risk — executive can act before slippage compounds.</p>
+<ul class="mt-5 space-y-2 font-mono text-[11px]"><li class="flex gap-2"><span class="opacity-40">•</span> Integrated cost & schedule</li><li class="flex gap-2"><span class="opacity-40">•</span> Early warning slippage</li><li class="flex gap-2"><span class="opacity-40">•</span> Recovery options modeled</li></ul>
+</div>
+</div>
+</div>
+
+<div id="pane-delay" class="tab-pane mt-8 hidden">
+<div class="grid grid-cols-12 gap-4">
+<div class="col-span-12 lg:col-span-4 rounded-[22px] bg-ink dark:bg-white text-paper dark:text-ink p-6">
+<h3 class="text-[22px] font-semibold leading-[1.1]">Delay Analysis & EOT Claims</h3><p class="mt-3 text-[13px] opacity-70 leading-[1.5]">Forensic, standards-compliant analysis per SCL Protocol & AACE. From identification to claim narrative.</p>
+<div class="mt-6 grid grid-cols-2 gap-2 font-mono text-[10px]"><span class="px-3 py-2 rounded-full bg-white/10 dark:bg-ink/10">SCL Protocol</span><span class="px-3 py-2 rounded-full bg-white/10 dark:bg-ink/10">AACE 29R</span></div>
+</div>
+<div class="col-span-12 lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><div class="font-mono text-[10px] opacity-60">METHOD 01</div><h4 class="mt-2 font-semibold">Time Impact Analysis</h4><p class="mt-1 text-[13px] opacity-60">Fragnet insertion to quantify Employer / Contractor delays.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><div class="font-mono text-[10px] opacity-60">METHOD 02</div><h4 class="mt-2 font-semibold">Window Analysis</h4><p class="mt-1 text-[13px] opacity-60">Contemporaneous snapshots of critical path windows.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5"><div class="font-mono text-[10px] opacity-60">METHOD 03</div><h4 class="mt-2 font-semibold">As-Planned vs As-Built</h4><p class="mt-1 text-[13px] opacity-60">Liability allocation with clear causation visuals.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-brand-500 text-white p-5"><div class="font-mono text-[10px] opacity-80">DELIVERABLE</div><h4 class="mt-2 font-semibold">Extension of Time (EOT)</h4><p class="mt-1 text-[13px] opacity-80">Fully substantiated claim with notices, impact & entitlement.</p></div>
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-5 sm:col-span-2"><div class="font-mono text-[10px] opacity-60">START</div><h4 class="mt-2 font-semibold">Delay Identification</h4><p class="mt-1 text-[13px] opacity-60">Early identification of potential EOT events, daily log mapping & notice register setup.</p></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="industries" class="py-16 md:py-20 border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap justify-between gap-6 items-end">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 03 ) — Industries Served</div>
+<h2 class="mt-3 font-serif text-[32px] md:text-[44px] leading-[0.95] tracking-[-0.03em]">Every vertical that <span class="serif-italic">builds heavy</span></h2>
+</div>
+<div class="font-mono text-[11px] opacity-60 max-w-[36ch]">Buildings to power plants. Our scheduling logic adapts to BoQ, linear, process & shutdown methodologies.</div>
+</div>
+<div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-[1px] bg-line dark:bg-white/10 border border-line dark:border-white/10 rounded-[20px] overflow-hidden">
+<div class="bg-white dark:bg-[#0E1A33] p-5 group hover:bg-paper dark:hover:bg-white/5 transition"><i data-lucide="building-2" class="w-5 h-5"></i><div class="mt-10 font-medium">Buildings</div><div class="font-mono text-[10px] opacity-50">High-rise • Mixed-use</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5 group hover:bg-paper dark:hover:bg-white/5 transition"><i data-lucide="route" class="w-5 h-5"></i><div class="mt-10 font-medium">Roads</div><div class="font-mono text-[10px] opacity-50">Highways • Expressway</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="landmark" class="w-5 h-5"></i><div class="mt-10 font-medium">Bridges</div><div class="font-mono text-[10px] opacity-50">Flyovers • Viaducts</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="waves" class="w-5 h-5"></i><div class="mt-10 font-medium">Dams</div><div class="font-mono text-[10px] opacity-50">Hydro • Storage</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="pipette" class="w-5 h-5"></i><div class="mt-10 font-medium">Pipelines</div><div class="font-mono text-[10px] opacity-50">Oil • Gas • Water</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="droplets" class="w-5 h-5"></i><div class="mt-10 font-medium">Water Supply</div><div class="font-mono text-[10px] opacity-50">WTP • Networks</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="plane" class="w-5 h-5"></i><div class="mt-10 font-medium">Airports</div><div class="font-mono text-[10px] opacity-50">Terminals • Runways</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="train-front" class="w-5 h-5"></i><div class="mt-10 font-medium">Railways</div><div class="font-mono text-[10px] opacity-50">Metro • LRT</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="factory" class="w-5 h-5"></i><div class="mt-10 font-medium">Industrial Plants</div><div class="font-mono text-[10px] opacity-50">Manufacturing</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="fuel" class="w-5 h-5"></i><div class="mt-10 font-medium">Oil & Gas</div><div class="font-mono text-[10px] opacity-50">Upstream • Downstream</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="zap" class="w-5 h-5"></i><div class="mt-10 font-medium">Power Projects</div><div class="font-mono text-[10px] opacity-50">Thermal • Renewables</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="store" class="w-5 h-5"></i><div class="mt-10 font-medium">Commercial</div><div class="font-mono text-[10px] opacity-50">Mall • Offices</div></div>
+<div class="bg-white dark:bg-[#0E1A33] p-5"><i data-lucide="home" class="w-5 h-5"></i><div class="mt-10 font-medium">Residential</div><div class="font-mono text-[10px] opacity-50">Township • Villa</div></div>
+<div class="bg-ink dark:bg-white text-paper dark:text-ink p-5"><i data-lucide="network" class="w-5 h-5"></i><div class="mt-10 font-medium">Infrastructure</div><div class="font-mono text-[10px] opacity-70">Mega & Urban</div></div>
+</div>
+</div>
+</section>
+
+<section id="software" class="py-16 md:py-24 border-b border-line dark:border-white/10 bg-paper dark:bg-[#080F23]">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap justify-between gap-6">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 04 ) — Software Expertise</div>
+<h2 class="mt-3 font-serif text-[32px] md:text-[44px] leading-[0.9] tracking-[-0.03em]">Certified stack. <span class="serif-italic">Not just screenshots.</span></h2>
+</div>
+<a href="#contact" class="h-9 px-5 rounded-full border border-line dark:border-white/10 bg-white dark:bg-white/5 font-mono text-[11px] uppercase tracking-[0.12em] inline-flex items-center gap-2">Check sample files <i data-lucide="download" class="w-3.5 h-3.5"></i></a>
+</div>
+<div class="mt-10 grid md:grid-cols-5 gap-4">
+<div class="rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6 hover:-translate-y-1 hover:shadow-lift transition">
+<div class="w-10 h-10 rounded-xl bg-[#E02E1E] text-white grid place-items-center font-bold">P6</div>
+<h3 class="mt-4 font-semibold">Primavera P6</h3><p class="mt-1 text-[12px] opacity-60 leading-[1.4]">Enterprise schedules, DCMA 14, resource leveling, EOT fragnets.</p>
+<div class="mt-4 h-1.5 rounded-full bg-paper dark:bg-white/10 overflow-hidden"><div class="h-full w-[96%] bg-ink dark:bg-white"></div></div><div class="mt-1 font-mono text-[10px] opacity-50">Proficiency 96% • Native .XER</div>
+</div>
+<div class="rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6 hover:-translate-y-1 hover:shadow-lift transition">
+<div class="w-10 h-10 rounded-xl bg-[#217346] text-white grid place-items-center font-bold">Mp</div>
+<h3 class="mt-4 font-semibold">Microsoft Project</h3><p class="mt-1 text-[12px] opacity-60 leading-[1.4]">Fast-track schedules, client furnished templates, macro reports.</p>
+<div class="mt-4 h-1.5 rounded-full bg-paper dark:bg-white/10 overflow-hidden"><div class="h-full w-[90%] bg-ink dark:bg-white"></div></div><div class="mt-1 font-mono text-[10px] opacity-50">Proficiency 90%</div>
+</div>
+<div class="rounded-[22px] border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink p-6 hover:-translate-y-1 hover:shadow-lift transition">
+<div class="w-10 h-10 rounded-xl bg-[#F2C811] text-ink grid place-items-center font-bold">Bi</div>
+<h3 class="mt-4 font-semibold">Power BI</h3><p class="mt-1 text-[12px] opacity-70 leading-[1.4]">Interactive dashboards, DAX measures, direct P6 connector.</p>
+<div class="mt-4 h-1.5 rounded-full bg-white/15 dark:bg-ink/15 overflow-hidden"><div class="h-full w-[92%] bg-white dark:bg-ink"></div></div><div class="mt-1 font-mono text-[10px] opacity-60">Proficiency 92%</div>
+</div>
+<div class="rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6 hover:-translate-y-1 hover:shadow-lift transition">
+<div class="w-10 h-10 rounded-xl bg-[#21A366] text-white grid place-items-center font-bold">Xl</div>
+<h3 class="mt-4 font-semibold">Microsoft Excel</h3><p class="mt-1 text-[12px] opacity-60 leading-[1.4]">Cash flow models, procurement trackers, EVA automation.</p>
+<div class="mt-4 h-1.5 rounded-full bg-paper dark:bg-white/10 overflow-hidden"><div class="h-full w-[98%] bg-ink dark:bg-white"></div></div><div class="mt-1 font-mono text-[10px] opacity-50">Advanced • VBA + Power Query</div>
+</div>
+<div class="rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6 hover:-translate-y-1 hover:shadow-lift transition">
+<div class="w-10 h-10 rounded-xl bg-[#0696D7] text-white grid place-items-center font-bold">Ac</div>
+<h3 class="mt-4 font-semibold">AutoCAD</h3><p class="mt-1 text-[12px] opacity-60 leading-[1.4]">Drawing log linkage, quantity extraction, site phasing overlay.</p>
+<div class="mt-4 h-1.5 rounded-full bg-paper dark:bg-white/10 overflow-hidden"><div class="h-full w-[84%] bg-ink dark:bg-white"></div></div><div class="mt-1 font-mono text-[10px] opacity-50">Linking schedules to drawings</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-14 border-b border-line dark:border-white/10 bg-white dark:bg-[#0A1228]">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap justify-between gap-6 items-end">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 05 ) — Why Choose Us</div>
+<h2 class="mt-3 font-serif text-[32px] md:text-[44px] leading-[0.9] tracking-[-0.03em]">Premium reporting, <span class="serif-italic">without premium cost</span></h2>
+</div>
+<div class="px-4 py-2 rounded-full bg-paper dark:bg-white/5 border border-line dark:border-white/10 font-mono text-[11px]">Turnaround: 24–48h • No lock-in • White-label available</div>
+</div>
+<div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] border border-line dark:border-white/10 rounded-[20px] overflow-hidden bg-line dark:bg-white/10">
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="crosshair" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Accurate Planning</h4><p class="mt-2 text-[13px] opacity-60">DCMA 14-point, logic-driven CPM, field validated durations.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="file-check-2" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Professional Reports</h4><p class="mt-2 text-[13px] opacity-60">Branded, executive-ready PDFs, not raw P6 prints.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Interactive Dashboards</h4><p class="mt-2 text-[13px] opacity-60">Power BI with drill-down to activity level.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="zap" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Fast Turnaround</h4><p class="mt-2 text-[13px] opacity-60">First draft in 24h, final in 48h including QC.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="badge-check" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Industry Best Practices</h4><p class="mt-2 text-[13px] opacity-60">SCL, AACE, FIDIC & EPC compliant narratives.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="piggy-bank" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Cost-Effective</h4><p class="mt-2 text-[13px] opacity-60">Senior engineers only — no junior learning on your project.</p></div>
+<div class="bg-paper dark:bg-[#101B33] p-6"><i data-lucide="users-2" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Experienced Engineers</h4><p class="mt-2 text-[13px] opacity-60">Average 12+ years in GCC, SE Asia & EU infra.</p></div>
+<div class="bg-ink dark:bg-white text-paper dark:text-ink p-6"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i><h4 class="mt-6 font-semibold">Customized Reporting</h4><p class="mt-2 text-[13px] opacity-70">We match your client template, language & logo.</p></div>
+</div>
+</div>
+</section>
+
+<section id="gallery" class="py-16 md:py-24 border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap justify-between gap-6 items-end">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 06 ) — Report Gallery</div>
+<h2 class="mt-3 font-serif text-[36px] md:text-[52px] leading-[0.9] tracking-[-0.04em]">What your client <span class="serif-italic">actually wants to see</span></h2>
+</div>
+<div class="flex gap-2">
+<button data-filter="all" class="filter-btn active h-8 px-4 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] bg-ink text-paper dark:bg-white dark:text-ink">All</button>
+<button data-filter="dashboard" class="filter-btn h-8 px-4 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] border border-line dark:border-white/10">Dashboard</button>
+<button data-filter="schedule" class="filter-btn h-8 px-4 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] border border-line dark:border-white/10">Schedule</button>
+</div>
+</div>
+
+<div class="mt-10 grid grid-cols-12 gap-4">
+<div data-cat="dashboard" class="gallery-card group col-span-12 md:col-span-6 lg:col-span-4 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5 flex justify-between items-center">
+<span class="font-mono text-[10px] uppercase tracking-[0.14em]">Dashboard — Project Health</span><span class="w-6 h-6 rounded-full border border-line dark:border-white/10 grid place-items-center group-hover:bg-ink group-hover:text-paper dark:group-hover:bg-white dark:group-hover:text-ink transition"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mx-3 mb-3 rounded-[14px] bg-paper dark:bg-[#0E1A33] p-4 grid-paper">
+<div class="grid grid-cols-3 gap-2">
+<div class="rounded-xl bg-white dark:bg-white/5 border border-line dark:border-white/10 p-3"><div class="font-mono text-[9px] opacity-60">SPI</div><div class="font-bold text-[18px]">1.04</div><div class="mt-1 h-1 rounded-full bg-emerald-500 w-[84%]"></div></div>
+<div class="rounded-xl bg-white dark:bg-white/5 border border-line dark:border-white/10 p-3"><div class="font-mono text-[9px] opacity-60">CPI</div><div class="font-bold text-[18px]">0.98</div><div class="mt-1 h-1 rounded-full bg-amber-500 w-[64%]"></div></div>
+<div class="rounded-xl bg-white dark:bg-white/5 border border-line dark:border-white/10 p-3"><div class="font-mono text-[9px] opacity-60">EOT Risk</div><div class="font-bold text-[12px]">Low</div><div class="mt-1 text-[10px] opacity-60">12 days float</div></div>
+</div>
+</div>
+</div>
+
+<div data-cat="schedule" class="gallery-card group col-span-12 md:col-span-6 lg:col-span-8 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5 flex justify-between items-center">
+<span class="font-mono text-[10px] uppercase tracking-[0.14em]">Gantt — Critical Path Highlight</span><span class="px-2 py-1 rounded-full bg-brand-50 dark:bg-brand-500/20 text-[10px] font-mono">P6 Export</span>
+</div>
+<div class="mx-3 mb-3 rounded-[14px] bg-paper dark:bg-[#0E1A33] p-4 overflow-hidden">
+<div class="font-mono text-[10px] flex gap-6 opacity-60"><span>WBS</span><span class="ml-auto">Q1 • Q2 • Q3 • Q4</span></div>
+<div class="mt-3 grid gap-2">
+<div class="flex items-center gap-3"><span class="w-[96px] font-mono text-[11px]">Foundation</span><div class="flex-1 h-[14px] rounded-full bg-[#E5E7E1] dark:bg-white/10 relative overflow-hidden"><div class="absolute left-[6%] w-[38%] h-full bg-ink dark:bg-white rounded-full"></div></div></div>
+<div class="flex items-center gap-3"><span class="w-[96px] font-mono text-[11px]">Structure</span><div class="flex-1 h-[14px] rounded-full bg-[#E5E7E1] dark:bg-white/10 relative overflow-hidden"><div class="absolute left-[28%] w-[46%] h-full bg-brand-500 rounded-full"></div></div></div>
+<div class="flex items-center gap-3"><span class="w-[96px] font-mono text-[11px]">MEP</span><div class="flex-1 h-[14px] rounded-full bg-[#E5E7E1] dark:bg-white/10 relative overflow-hidden"><div class="absolute left-[62%] w-[24%] h-full bg-zinc-400 dark:bg-white/30 rounded-full"></div></div></div>
+<div class="flex items-center gap-3"><span class="w-[96px] font-mono text-[11px]">Finishes</span><div class="flex-1 h-[14px] rounded-full bg-[#E5E7E1] dark:bg-white/10 relative overflow-hidden"><div class="absolute left-[72%] w-[20%] h-full bg-zinc-300 dark:bg-white/20 rounded-full"></div></div></div>
+</div>
+<div class="mt-3 flex justify-between font-mono text-[10px] opacity-50"><span>0% ---------------- 100%</span><span class="text-brand-600 dark:text-brand-300">Critical in Blue</span></div>
+</div>
+</div>
+
+<div data-cat="dashboard" class="gallery-card col-span-12 md:col-span-6 lg:col-span-5 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5 flex justify-between"><span class="font-mono text-[10px] uppercase tracking-[0.14em]">S-Curves — EV & Cost</span><span class="font-mono text-[10px] opacity-50">60 Weeks</span></div>
+<div class="mx-3 mb-3 rounded-[14px] bg-paper dark:bg-[#0E1A33] p-4">
+<svg viewBox="0 0 340 120" class="w-full h-[110px]">
+<path d="M0 90 C 40 90, 60 60, 120 55 S 200 20, 340 8" fill="none" stroke="#0B1220" stroke-opacity="0.15" stroke-width="2" class="dark:stroke-white"/>
+<path d="M0 95 C 60 92, 80 58, 140 50 S 220 35, 340 18" fill="none" stroke="#1A53E6" stroke-width="2.5"/>
+<path d="M0 98 C 70 96, 90 62, 150 58 S 230 45, 340 30" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>
+<div class="flex gap-3 font-mono text-[10px]"><span class="flex items-center gap-1"><span class="w-3 h-[2px] bg-brand-500"></span>Actual</span><span class="flex items-center gap-1"><span class="w-3 h-[2px] bg-ink/20"></span>Planned</span><span class="flex items-center gap-1"><span class="w-3 h-[2px] bg-emerald-500"></span>Earned</span></div>
+</div>
+</div>
+
+<div data-cat="schedule" class="gallery-card col-span-12 md:col-span-6 lg:col-span-3 rounded-[22px] border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink overflow-hidden">
+<div class="p-5"><span class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">KPIs — Daily</span><div class="mt-4 text-[28px] font-bold tracking-[-0.03em] leading-none">64.8% Complete</div><div class="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px]"><div class="rounded-xl bg-white/10 p-3"><div class="opacity-60">Planned</div><div class="text-[14px] font-bold">62.4%</div></div><div class="rounded-xl bg-white/10 p-3"><div class="opacity-60">Variance</div><div class="text-[14px] font-bold text-emerald-300 dark:text-emerald-600">+2.4%</div></div></div></div>
+</div>
+
+<div data-cat="dashboard" class="gallery-card col-span-12 md:col-span-6 lg:col-span-4 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5"><span class="font-mono text-[10px] uppercase tracking-[0.12em]">Cash Flow — Cumulative</span></div>
+<div class="mx-3 mb-3 rounded-[14px] bg-paper dark:bg-[#0E1A33] p-4">
+<div class="flex items-end gap-1 h-[80px]"><div class="flex-1 rounded-t bg-ink/10 dark:bg-white/10" style="height:22%"></div><div class="flex-1 rounded-t bg-ink/15 dark:bg-white/15" style="height:38%"></div><div class="flex-1 rounded-t bg-ink/20 dark:bg-white/20" style="height:55%"></div><div class="flex-1 rounded-t bg-brand-500" style="height:72%"></div><div class="flex-1 rounded-t bg-brand-500/60" style="height:60%"></div><div class="flex-1 rounded-t bg-zinc-300 dark:bg-white/10" style="height:40%"></div></div>
+<div class="mt-2 flex justify-between font-mono text-[10px] opacity-60"><span>$0</span><span>$4.2M invoiced</span></div>
+</div>
+</div>
+
+<div data-cat="schedule" class="gallery-card col-span-12 md:col-span-6 lg:col-span-6 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5 flex justify-between items-center"><span class="font-mono text-[10px] uppercase tracking-[0.12em]">Look-Ahead — 2 Week</span><span class="px-2 py-1 rounded-full bg-paper dark:bg-white/10 font-mono text-[10px]">Mon 12 – Fri 23</span></div>
+<div class="mx-3 mb-3 rounded-[14px] overflow-hidden border border-line dark:border-white/10">
+<div class="grid grid-cols-[1.4fr_1fr_1fr] font-mono text-[10px] uppercase tracking-[0.08em] bg-paper dark:bg-white/5 p-2"><span>Activity</span><span>Resp.</span><span>Status</span></div>
+<div class="divide-y divide-line dark:divide-white/10 text-[12px]">
+<div class="grid grid-cols-[1.4fr_1fr_1fr] p-2"><span>Rebar – L3 Slab</span><span class="opacity-60">Civil</span><span class="text-emerald-600 dark:text-emerald-300">Planned</span></div>
+<div class="grid grid-cols-[1.4fr_1fr_1fr] p-2"><span>Formwork – Core</span><span class="opacity-60">Civil</span><span class="text-amber-600">Hold</span></div>
+<div class="grid grid-cols-[1.4fr_1fr_1fr] p-2"><span>Pour – Zone B</span><span class="opacity-60">QC</span><span>Ready</span></div>
+</div>
+</div>
+</div>
+
+<div data-cat="dashboard" class="gallery-card col-span-12 md:col-span-6 lg:col-span-6 rounded-[22px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden">
+<div class="p-5 flex justify-between items-center"><span class="font-mono text-[10px] uppercase tracking-[0.12em]">Procurement — Tracker</span><span class="font-mono text-[10px] px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20">12 Overdue</span></div>
+<div class="mx-3 mb-3 rounded-[14px] border border-line dark:border-white/10 overflow-hidden">
+<div class="grid grid-cols-4 text-[10px] font-mono uppercase tracking-[0.08em] bg-paper dark:bg-white/5 p-2"><span>Item</span><span>Vendor</span><span>ETA</span><span>RAG</span></div>
+<div class="divide-y divide-line dark:divide-white/10 text-[12px]">
+<div class="grid grid-cols-4 p-2"><span>AHU-12</span><span class="opacity-60">Carrier</span><span>28 Nov</span><span class="w-5 h-5 rounded-full bg-red-500/20 text-red-600 grid place-items-center text-[10px]">R</span></div>
+<div class="grid grid-cols-4 p-2"><span>Chiller</span><span class="opacity-60">Trane</span><span>02 Dec</span><span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 grid place-items-center text-[10px]">A</span></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="workflow" class="py-16 md:py-24 bg-white dark:bg-[#0A1228] border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="flex flex-wrap justify-between gap-6">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 07 ) — Workflow</div>
+<h2 class="mt-3 font-serif text-[36px] md:text-[52px] leading-[0.9] tracking-[-0.04em]">Simple process, <span class="serif-italic">zero surprises</span></h2>
+</div>
+<div class="max-w-[38ch] text-[13px] opacity-60 leading-[1.5]">You share data, we return audit-ready schedules and board reports. Continuous monitoring loop until handover.</div>
+</div>
+<div class="mt-12 relative">
+<div class="hidden lg:block absolute top-[28px] left-[4%] right-[4%] h-px bg-line dark:bg-white/10"></div>
+<div class="grid lg:grid-cols-7 gap-4">
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-5"><div class="w-7 h-7 rounded-full bg-ink dark:bg-white text-paper dark:text-ink grid place-items-center font-mono text-[11px]">01</div><h4 class="mt-4 font-semibold text-[14px]">Understand Requirements</h4><p class="mt-2 text-[12px] opacity-60 leading-[1.4]">Contract, specs, reporting frequency & client format review.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-5"><div class="w-7 h-7 rounded-full bg-white dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center font-mono text-[11px]">02</div><h4 class="mt-4 font-semibold text-[14px]">Collect Project Data</h4><p class="mt-2 text-[12px] opacity-60 leading-[1.4]">BoQ, drawings, logs, procurement, productivity norms.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-5"><div class="w-7 h-7 rounded-full bg-white dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center font-mono text-[11px]">03</div><h4 class="mt-4 font-semibold text-[14px]">Develop Schedule</h4><p class="mt-2 text-[12px] opacity-60 leading-[1.4]">P6 baseline, resource & cost loading, DCMA check.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-brand-500 text-white p-5"><div class="w-7 h-7 rounded-full bg-white text-ink grid place-items-center font-mono text-[11px]">04</div><h4 class="mt-4 font-semibold text-[14px]">Monitor Progress</h4><p class="mt-2 text-[12px] opacity-80 leading-[1.4]">Field % complete validation & SPI trend.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-5"><div class="w-7 h-7 rounded-full bg-white dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center font-mono text-[11px]">05</div><h4 class="mt-4 font-semibold text-[14px]">Generate Reports</h4><p class="mt-2 text-[12px] opacity-60 leading-[1.4]">Dashboards, S-curves, look-ahead, KPIs.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-5"><div class="w-7 h-7 rounded-full bg-white dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center font-mono text-[11px]">06</div><h4 class="mt-4 font-semibold text-[14px]">Submit Deliverables</h4><p class="mt-2 text-[12px] opacity-60 leading-[1.4]">PDF + .XER + .MPP + Power BI link.</p></div>
+<div class="relative rounded-[18px] border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink p-5"><div class="w-7 h-7 rounded-full bg-white/15 dark:bg-ink/10 grid place-items-center font-mono text-[11px]">07</div><h4 class="mt-4 font-semibold text-[14px]">Continuous Monitoring</h4><p class="mt-2 text-[12px] opacity-70 leading-[1.4]">Weekly drift log & recovery triggers.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="py-16 md:py-24 border-b border-line dark:border-white/10">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-4">
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 08 ) — FAQ</div>
+<h2 class="mt-3 font-serif text-[36px] md:text-[44px] leading-[0.9] tracking-[-0.03em]">We work like <span class="serif-italic">your internal</span> planning cell</h2>
+<p class="mt-4 text-[14px] opacity-60 leading-[1.5]">Everything remote, secure NDA, fast onboarding. If your question is not here — message on WhatsApp.</p>
+</div>
+<div class="col-span-12 lg:col-span-8">
+<div class="rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] overflow-hidden divide-y divide-line dark:divide-white/10">
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">What do you deliver in a Primavera P6 schedule?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">We deliver Native .XER, .PDF Gantt with critical path, activity table, WBS, calendars, resource histograms, cost loaded baseline, narrative, assumptions & DCMA 14-point report. Compatible with client review tools like Acumen Fuse.</div>
+</div>
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">Do you provide live Power BI dashboards?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">Yes. Direct connector to P6 & Excel. S-curve, KPI, manpower, procurement heatmap, EOT risk. Share via App link or PDF snapshot in your brand template. Daily auto-refresh possible.</div>
+</div>
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">How does weekly / monthly reporting work?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">You share site progress (photos, daily logs, % completes). We update P6, run variance, generate narrative, 2-week look-ahead & KPIs. First draft in 24h, final after your comments. Available Daily, Weekly, Fortnightly, Monthly, Quarterly.</div>
+</div>
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">Do you support remote projects internationally?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">Yes. 35+ countries served. We operate in GST/EUT time overlaps, NDA protected file sharing via Drive/SharePoint, video review on Teams/Zoom. On-site visits possible for claim preparation.</div>
+</div>
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">Can you handle EPC & FIDIC contracts and EOT claims?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">Speciality is EPC, FIDIC Red/Yellow, Design & Build, Turnkey, Item Rate, Lump Sum, PPP and Government contracts. We use Time Impact, Window and As-Planned vs As-Built per SCL Protocol & AACE 29R for fully substantiated EOT.</div>
+</div>
+<div class="faq-item">
+<button class="faq-btn w-full flex justify-between items-center p-6 text-left"><span class="font-medium">What info do you need to start today?</span><span class="w-7 h-7 rounded-full border border-line dark:border-white/10 grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4 icon-plus"></i><i data-lucide="minus" class="w-4 h-4 icon-minus hidden"></i></span></button>
+<div class="faq-panel hidden px-6 pb-6 text-[14px] leading-[1.6] opacity-70">BoQ / scope, drawings / spec, contract milestones, any existing schedule, site productivity norms. No worries if incomplete — we send a checklist and can start with what you have within 24h.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-16 md:py-24 bg-paper dark:bg-[#070D1E]">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10">
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-5">
+<div class="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">( 09 ) — Contact & Lead</div>
+<h2 class="mt-4 font-serif text-[40px] md:text-[56px] leading-[0.9] tracking-[-0.04em]">Tell us about <span class="serif-italic">your project</span></h2>
+<p class="mt-4 text-[16px] leading-[1.5] opacity-70 max-w-[42ch]">Get a free schedule health check or a sample report mapped to your template. Response within 2 hours during business days.</p>
+
+<div class="mt-8 rounded-[20px] border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-6 grid gap-5">
+<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-paper dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center"><i data-lucide="mail" class="w-4 h-4"></i></div><div><div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">Email</div><div class="font-medium">planning@buildcontrol.consulting</div><div class="font-mono text-[11px] opacity-60">reports@buildcontrol.consulting</div></div></div>
+<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-paper dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center"><i data-lucide="phone" class="w-4 h-4"></i></div><div><div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">Phone / WhatsApp</div><div class="font-medium">+971 50 123 4567</div><div class="font-mono text-[11px]">+971 4 123 4567 • Dubai, UAE</div></div></div>
+<div class="flex gap-3"><div class="w-9 h-9 rounded-full bg-paper dark:bg-white/10 border border-line dark:border-white/10 grid place-items-center"><i data-lucide="map-pin" class="w-4 h-4"></i></div><div><div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">Office Address</div><div class="text-[13px] leading-[1.4]">Business Bay, Dubai — UAE (By Appointment)<br/>Riyadh • Doha • Mumbai • London — Remote Desks</div></div></div>
+<div class="grid grid-cols-2 gap-2 pt-2">
+<a href="https://wa.me/971501234567" target="_blank" class="h-10 rounded-full bg-[#25D366] text-white font-medium text-[13px] inline-flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+<a href="mailto:planning@buildcontrol.consulting" class="h-10 rounded-full border border-line dark:border-white/15 bg-white dark:bg-transparent font-medium text-[13px] inline-flex items-center justify-center gap-2">Email Us</a>
+</div>
+</div>
+
+<div class="mt-6 rounded-[20px] overflow-hidden border border-line dark:border-white/10 bg-white dark:bg-white/[0.04]">
+<div class="aspect-[16/10] w-full bg-[#EDEFE8] dark:bg-[#0E1A33] relative">
+<iframe title="Office location map" class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Business%20Bay%20Dubai&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+<div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-ink text-paper dark:bg-white dark:text-ink font-mono text-[10px]">Business Bay • Dubai • Global Remote Support</div>
+</div>
+</div>
+</div>
+
+<div class="col-span-12 lg:col-span-7">
+<div class="lg:pl-8">
+<div class="rounded-[28px] border border-line dark:border-white/10 bg-white dark:bg-[#0E1A33] shadow-soft p-6 md:p-8">
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-semibold text-[22px] tracking-[-0.02em]">Request a Consultation</h3>
+<p class="mt-1 font-mono text-[11px] opacity-60">Avg. response 1h 22m • No spam • NDA included</p>
+</div>
+<div class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[10px]">Cost & timeline in 24h</div>
+</div>
+
+<form id="leadForm" class="mt-6 grid gap-4">
+<div class="grid md:grid-cols-2 gap-4">
+<input required name="name" placeholder="Full Name *" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+<input name="company" placeholder="Company / Organization" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+</div>
+<div class="grid md:grid-cols-2 gap-4">
+<input required type="email" name="email" placeholder="Work Email *" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+<input name="phone" placeholder="Phone / WhatsApp" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+</div>
+<div class="grid md:grid-cols-3 gap-4">
+<select name="projectType" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition">
+<option value="">Project Type</option><option>Buildings</option><option>Roads / Bridges</option><option>Dams / Pipelines / Water</option><option>Airports / Railways</option><option>Power Plant</option><option>Oil & Gas</option><option>Industrial / Infrastructure</option><option>Commercial / Residential</option>
+</select>
+<select name="contractType" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition">
+<option value="">Contract Type</option><option>EPC</option><option>FIDIC</option><option>Design & Build</option><option>Turnkey</option><option>Item Rate</option><option>Lump Sum</option><option>PPP</option><option>Government</option>
+</select>
+<select name="frequency" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition">
+<option value="">Reporting Frequency</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option><option>Quarterly</option><option>As Required</option>
+</select>
+</div>
+<div class="grid md:grid-cols-2 gap-4">
+<input name="value" placeholder="Project Value (Optional, e.g. $12M)" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+<input name="deadline" placeholder="When do you need first deliverable?" class="h-[44px] px-4 rounded-full border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"/>
+</div>
+<textarea name="message" rows="4" placeholder="Brief about scope — e.g. Need baseline for 32-storey tower, 24-month duration, FIDIC, with resource & cost loading + Power BI dashboard" class="px-4 py-3 rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/5 text-[14px] outline-none focus:border-ink dark:focus:border-white transition"></textarea>
+<label class="flex items-start gap-2 text-[11px] leading-[1.4] opacity-70"><input type="checkbox" required class="mt-0.5"/> I agree to share project info under NDA and receive proposal & sample reports over email/WhatsApp.</label>
+<button type="submit" class="h-[48px] rounded-full bg-ink dark:bg-white text-paper dark:text-ink font-medium text-[14px] inline-flex items-center justify-center gap-2 hover:translate-y-[-1px] transition shadow-soft">Send Request — Get Proposal in 24h <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+<div class="flex flex-wrap gap-2 font-mono text-[10px] opacity-60"><span>Secure TLS</span><span>•</span><span>NDA Protected</span><span>•</span><span>GDPR Compliant</span><span>•</span><span>No subcontract without consent</span></div>
+</form>
+</div>
+
+<div class="mt-4 grid grid-cols-3 gap-3">
+<div class="rounded-2xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4"><div class="font-mono text-[10px] uppercase opacity-60">First Draft</div><div class="mt-1 font-bold text-[22px]">24h</div></div>
+<div class="rounded-2xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-4"><div class="font-mono text-[10px] uppercase opacity-60">QC Layer</div><div class="mt-1 font-bold text-[22px]">100%</div></div>
+<div class="rounded-2xl border border-line dark:border-white/10 bg-ink dark:bg-white text-paper dark:text-ink p-4"><div class="font-mono text-[10px] uppercase opacity-60">Format</div><div class="mt-1 font-bold text-[14px]">Your client template</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="border-t border-line dark:border-white/10 bg-white dark:bg-[#0A1228]">
+<div class="mx-auto max-w-[1440px] px-6 md:px-10 py-10">
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-4">
+<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-[10px] bg-ink dark:bg-white text-paper dark:text-ink grid place-items-center font-bold">B</span><span class="font-bold tracking-[-0.02em]">BUILDCONTROL</span></div>
+<p class="mt-4 text-[13px] leading-[1.5] opacity-60 max-w-[36ch]">Specialist construction planning & project controls for contractors, consultants, owners, EPC & government worldwide. Primavera P6 • MSP • Power BI • Delay Analysis.</p>
+<div class="mt-4 flex gap-2">
+<a href="#" class="w-8 h-8 rounded-full border border-line dark:border-white/10 grid place-items-center hover:bg-ink hover:text-paper dark:hover:bg-white dark:hover:text-ink transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+<a href="#" class="w-8 h-8 rounded-full border border-line dark:border-white/10 grid place-items-center hover:bg-ink hover:text-paper dark:hover:bg-white dark:hover:text-ink transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+<a href="#" class="w-8 h-8 rounded-full border border-line dark:border-white/10 grid place-items-center hover:bg-ink hover:text-paper dark:hover:bg-white dark:hover:text-ink transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+</div>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<div class="font-mono text-[11px] uppercase tracking-[0.14em] opacity-60">Services</div>
+<ul class="mt-4 space-y-2 text-[13px] opacity-80"><li>Baseline Schedule</li><li>Monitoring & Control</li><li>Project Controls</li><li>Delay Analysis / EOT</li><li>Power BI Dashboards</li></ul>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<div class="font-mono text-[11px] uppercase tracking-[0.14em] opacity-60">Industries</div>
+<ul class="mt-4 space-y-2 text-[13px] opacity-80"><li>Buildings & Infra</li><li>Roads, Bridges, Dams</li><li>Pipelines, Water, Airports</li><li>Rail, Power, Oil & Gas</li><li>Commercial, Residential</li></ul>
+</div>
+<div class="col-span-12 lg:col-span-4">
+<div class="rounded-[18px] border border-line dark:border-white/10 bg-paper dark:bg-white/[0.04] p-4 flex justify-between items-center">
+<div><div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60">SEO • Accessibility • Performance</div><div class="text-[13px] mt-1 font-medium">Lightweight • Fast • Accessible AA • Lead-optimized</div></div><span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300 font-mono text-[10px]">98/100 Lighthouse</span>
+</div>
+<div class="mt-4 font-mono text-[11px] opacity-60">© <span id="year"></span> BuildControl Consultants — Dubai • Riyadh • Mumbai • London • Remote Global. • <a href="#" class="underline">Privacy</a> • <a href="#" class="underline">Terms</a></div>
+</div>
+</div>
+</div>
+</footer>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden">
+<div class="rounded-full bg-ink dark:bg-white text-paper dark:text-ink px-5 py-3 text-[13px] font-medium shadow-lift flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> <span id="toastMsg">Proposal request sent. We’ll reply within 2 hours.</span></div>
+</div>
+
+<a id="waFloat" href="https://wa.me/971501234567" target="_blank" class="fixed bottom-5 right-5 z-[80] w-12 h-12 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lift hover:scale-105 transition" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-6 h-6"></i></a>
+
+<script>
+const $ = (s, o=document)=>o.querySelector(s);
+const $$ = (s, o=document)=>[...o.querySelectorAll(s)];
+
+lucide.createIcons();
+$('#year').textContent = new Date().getFullYear();
+
+if(localStorage.getItem('theme')==='dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+}
+$('#themeToggle').addEventListener('click', ()=>{
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', isDark?'dark':'light');
+});
+
+$('#menuBtn').addEventListener('click', ()=>$('#mobileNav').classList.toggle('hidden'));
+
+addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const sc = (h.scrollTop/(h.scrollHeight - h.clientHeight))*100;
+  $('#progress').style.width = sc + '%';
+},{passive:true});
+
+const obs = new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+},{threshold:.12});
+$$('.reveal').forEach(el=>obs.observe(el));
+
+$$('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $$('.tab-btn').forEach(b=>{ b.classList.remove('active','bg-ink','text-paper','dark:bg-white','dark:text-ink'); b.classList.add('hover:bg-white','dark:hover:bg-white/10'); });
+    btn.classList.add('active','bg-ink','text-paper','dark:bg-white','dark:text-ink');
+    const tab = btn.dataset.tab;
+    $$('.tab-pane').forEach(p=>p.classList.add('hidden'));
+    $('#pane-'+tab).classList.remove('hidden');
+    lucide.createIcons();
+  });
+});
+
+$$('.faq-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item = btn.closest('.faq-item');
+    const panel = item.querySelector('.faq-panel');
+    const isOpen = !panel.classList.contains('hidden');
+    $$('.faq-panel').forEach(p=>p.classList.add('hidden'));
+    $$('.icon-plus').forEach(i=>i.classList.remove('hidden'));
+    $$('.icon-minus').forEach(i=>i.classList.add('hidden'));
+    if(!isOpen){
+      panel.classList.remove('hidden');
+      btn.querySelector('.icon-plus').classList.add('hidden');
+      btn.querySelector('.icon-minus').classList.remove('hidden');
+    }
+  });
+});
+
+$$('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    $$('.filter-btn').forEach(x=>{ x.classList.remove('active','bg-ink','text-paper','dark:bg-white','dark:text-ink'); x.classList.add('border','border-line','dark:border-white/10'); });
+    b.classList.add('active','bg-ink','text-paper','dark:bg-white','dark:text-ink');
+    b.classList.remove('border','border-line','dark:border-white/10');
+    const f = b.dataset.filter;
+    $$('.gallery-card').forEach(c=>{
+      if(f==='all' || c.dataset.cat===f) c.classList.remove('hidden');
+      else c.classList.add('hidden');
+    });
+  });
+});
+
+$('#leadForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  console.log('Lead:', data);
+  $('#toast').classList.remove('hidden');
+  $('#toastMsg').textContent = `Thanks ${data.name||''}! Proposal will be sent to ${data.email||'your email'} in 24h.`;
+  lucide.createIcons();
+  e.target.reset();
+  setTimeout(()=>$('#toast').classList.add('hidden'), 4200);
+});
+
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const id = a.getAttribute('href');
+    if(id.length>1 && $(id)){
+      e.preventDefault();
+      $(id).scrollIntoView({behavior:'smooth', block:'start'});
+      $('#mobileNav').classList.add('hidden');
+    }
+  });
+});
+</script>
+</body>
+</html>
